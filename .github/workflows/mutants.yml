@@ -59,7 +59,7 @@ jobs:
         with:
           llvm-version: ${{ env.LLVM_VERSION }}
 
-      - uses: taiki-e/install-action@v2.90.11
+      - uses: taiki-e/install-action@v2.91.12
         name: Install cargo-mutants
         with:
           tool: cargo-mutants
