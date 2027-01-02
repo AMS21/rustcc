@@ -50,7 +50,8 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed=RUSTCC_LLVM_CONFIG_PATH");
 
-    // Decide whether we can reuse a system LLVM instead of building the submodule.
+    // Decide whether we can reuse a system LLVM instead of building the
+    // submodule.
     let llvm_config_path = find_llvm_config();
 
     if let Some(p) = llvm_config_path.as_ref() {
@@ -166,14 +167,17 @@ fn emit_link_libs(libs: &str, static_link: bool) {
             }
         } else {
             let path = Path::new(token);
-            // Handle absolute or relative library file paths returned by llvm-config
+            // Handle absolute or relative library file paths returned by
+            // llvm-config
             // - On Unix static builds this may be ".a"
-            // - On Windows MSVC builds this is typically ".lib" (static or import libs)
+            // - On Windows MSVC builds this is typically ".lib" (static or
+            //   import libs)
             if let Some(ext) = path.extension()
                 && (ext.eq_ignore_ascii_case("a") || ext.eq_ignore_ascii_case("lib"))
             {
                 let mut lib_name = path.file_stem().and_then(|s| s.to_str()).unwrap_or(token);
-                // Strip common "lib" prefix if present (mainly for Unix-style names)
+                // Strip common "lib" prefix if present (mainly for Unix-style
+                // names)
                 if let Some(stripped) = lib_name.strip_prefix("lib") {
                     lib_name = stripped;
                 }
@@ -199,7 +203,8 @@ const IGNORED_SYSTEM_LIBS: &[&str] = &["libxml2s.lib", "xml2s.lib"];
 
 fn emit_system_libs(system_libs: &str) {
     for token in system_libs.split_whitespace() {
-        // Skip libxml2s which is not needed and not inside the prebuild archive.
+        // Skip libxml2s which is not needed and not inside the prebuild
+        // archive.
         #[cfg(windows)]
         if IGNORED_SYSTEM_LIBS.contains(&token.to_ascii_lowercase().as_str()) {
             continue;
@@ -212,7 +217,8 @@ fn emit_system_libs(system_libs: &str) {
         }
 
         let path = Path::new(token);
-        // Accept Windows-style tokens like "Advapi32.lib" or absolute paths to .lib
+        // Accept Windows-style tokens like "Advapi32.lib" or absolute paths to
+        // .lib
         if path
             .extension()
             .is_some_and(|ext| ext.eq_ignore_ascii_case("lib") || ext.eq_ignore_ascii_case("a"))
@@ -233,8 +239,8 @@ fn emit_system_libs(system_libs: &str) {
 
         // Bare names without -l or extension (e.g., "shell32" on Windows)
         if !token.is_empty() {
-            // Windows-specific: ignore libxml2s which is not needed and not inside the
-            // prebuild archive.
+            // Windows-specific: ignore libxml2s which is not needed and not
+            // inside the prebuild archive.
             #[cfg(windows)]
             if IGNORED_SYSTEM_LIBS.contains(&token.to_ascii_lowercase().as_str()) {
                 continue;

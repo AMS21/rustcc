@@ -298,7 +298,8 @@ impl<'a> Parser<'a> {
                     end: semicolon_token.range.end,
                 },
             ));
-        } else if let Some(token) = self.peek_next()
+        }
+        if let Some(token) = self.peek_next()
             && token.kind == TokenKind::Equals
         {
             self.consume();
@@ -316,7 +317,7 @@ impl<'a> Parser<'a> {
 
             let range = SourceRange {
                 begin: type_token.range.begin,
-                end: semicolon_token.map_or_else(|| initializer.range.end, |token| token.range.end),
+                end: semicolon_token.map_or(initializer.range.end, |token| token.range.end),
             };
 
             return Some(Declaration::new(name, Some(initializer), range));
@@ -350,8 +351,7 @@ impl<'a> Parser<'a> {
 
                 let range = SourceRange {
                     begin: expression.range.begin,
-                    end: semicolon_token
-                        .map_or_else(|| expression.range.end, |token| token.range.end),
+                    end: semicolon_token.map_or(expression.range.end, |token| token.range.end),
                 };
 
                 Some(Statement::new_expression(expression, range))
@@ -590,8 +590,8 @@ impl<'a> Parser<'a> {
             end: expression.range.end,
         };
 
-        // Check if trying to assign to an rvalue using a pre-increment or pre-decrement
-        // operator
+        // Check if trying to assign to an rvalue using a pre-increment or
+        // pre-decrement operator
         if operator.requires_lvalue() && !expression.is_lvalue() {
             self.diagnostic(
                 DiagnosticId::AssignToRValue,

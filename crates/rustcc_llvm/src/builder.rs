@@ -36,13 +36,15 @@ impl LLVMBuilder {
     }
 
     pub fn position_at_end(&self, basic_block: LLVMBasicBlock) {
-        // Safety: LLVMPositionBuilderAtEnd is safe to call with valid parameters.
+        // Safety: LLVMPositionBuilderAtEnd is safe to call with valid
+        // parameters.
         unsafe { LLVMPositionBuilderAtEnd(self.0, basic_block.as_raw()) };
     }
 
     #[must_use]
     pub fn get_insert_block(&self) -> Option<LLVMBasicBlock> {
-        // Safety: LLVMGetInsertBlock is safe to call with a valid LLVMBuilderRef.
+        // Safety: LLVMGetInsertBlock is safe to call with a valid
+        // LLVMBuilderRef.
         let block = unsafe { LLVMGetInsertBlock(self.0) };
         if block.is_null() {
             None
@@ -370,7 +372,8 @@ impl LLVMBuilder {
 
 impl Drop for LLVMBuilder {
     fn drop(&mut self) {
-        // Safety: LLVMDisposeBuilder is safe to call with a valid LLVMBuilderRef.
+        // Safety: LLVMDisposeBuilder is safe to call with a valid
+        // LLVMBuilderRef.
         unsafe { LLVMDisposeBuilder(self.0) };
     }
 }

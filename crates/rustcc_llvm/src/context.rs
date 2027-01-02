@@ -18,8 +18,8 @@ pub struct LLVMContext(LLVMContextRef);
 impl LLVMContext {
     #[must_use]
     pub fn new() -> Option<Self> {
-        // Safety: LLVMContextCreate is safe to call and returns a valid LLVMContextRef
-        // or null.
+        // Safety: LLVMContextCreate is safe to call and returns a valid
+        // LLVMContextRef or null.
         let context = unsafe { LLVMContextCreate() };
         if context.is_null() {
             None
@@ -35,37 +35,43 @@ impl LLVMContext {
 
     #[must_use]
     pub fn bool_type(&self) -> LLVMType {
-        // Safety: LLVMInt1TypeInContext is safe to call with a valid LLVMContextRef.
+        // Safety: LLVMInt1TypeInContext is safe to call with a valid
+        // LLVMContextRef.
         LLVMType::from_raw(unsafe { LLVMInt1TypeInContext(self.0) })
     }
 
     #[must_use]
     pub fn int8_type(&self) -> LLVMType {
-        // Safety: LLVMInt8TypeInContext is safe to call with a valid LLVMContextRef.
+        // Safety: LLVMInt8TypeInContext is safe to call with a valid
+        // LLVMContextRef.
         LLVMType::from_raw(unsafe { LLVMInt8TypeInContext(self.0) })
     }
 
     #[must_use]
     pub fn int16_type(&self) -> LLVMType {
-        // Safety: LLVMInt16TypeInContext is safe to call with a valid LLVMContextRef.
+        // Safety: LLVMInt16TypeInContext is safe to call with a valid
+        // LLVMContextRef.
         LLVMType::from_raw(unsafe { LLVMInt16TypeInContext(self.0) })
     }
 
     #[must_use]
     pub fn int32_type(&self) -> LLVMType {
-        // Safety: LLVMInt32TypeInContext is safe to call with a valid LLVMContextRef.
+        // Safety: LLVMInt32TypeInContext is safe to call with a valid
+        // LLVMContextRef.
         LLVMType::from_raw(unsafe { LLVMInt32TypeInContext(self.0) })
     }
 
     #[must_use]
     pub fn int64_type(&self) -> LLVMType {
-        // Safety: LLVMInt64TypeInContext is safe to call with a valid LLVMContextRef.
+        // Safety: LLVMInt64TypeInContext is safe to call with a valid
+        // LLVMContextRef.
         LLVMType::from_raw(unsafe { LLVMInt64TypeInContext(self.0) })
     }
 
     #[must_use]
     pub fn int128_type(&self) -> LLVMType {
-        // Safety: LLVMInt128TypeInContext is safe to call with a valid LLVMContextRef.
+        // Safety: LLVMInt128TypeInContext is safe to call with a valid
+        // LLVMContextRef.
         LLVMType::from_raw(unsafe { LLVMInt128TypeInContext(self.0) })
     }
 
@@ -80,7 +86,8 @@ impl LLVMContext {
         name: S,
     ) -> LLVMBasicBlock {
         let name = to_cstring(name.into());
-        // Safety: LLVMAppendBasicBlockInContext is safe to call with valid parameters.
+        // Safety: LLVMAppendBasicBlockInContext is safe to call with valid
+        // parameters.
         LLVMBasicBlock::from_raw(unsafe {
             LLVMAppendBasicBlockInContext(self.0, function.as_raw(), name.as_ptr())
         })
@@ -88,14 +95,16 @@ impl LLVMContext {
 
     pub fn create_basic_block<'a, S: Into<&'a str>>(&self, name: S) -> LLVMBasicBlock {
         let name = to_cstring(name.into());
-        // Safety: LLVMCreateBasicBlockInContext is safe to call with valid parameters.
+        // Safety: LLVMCreateBasicBlockInContext is safe to call with valid
+        // parameters.
         LLVMBasicBlock::from_raw(unsafe { LLVMCreateBasicBlockInContext(self.0, name.as_ptr()) })
     }
 }
 
 impl Drop for LLVMContext {
     fn drop(&mut self) {
-        // Safety: LLVMContextDispose is safe to call with a valid LLVMContextRef.
+        // Safety: LLVMContextDispose is safe to call with a valid
+        // LLVMContextRef.
         unsafe { LLVMContextDispose(self.0) };
     }
 }

@@ -90,7 +90,7 @@ impl<'a> Lexer<'a> {
             self.advance_state_machine();
         }
 
-        self.queued_tokens.drain(..).collect()
+        std::mem::take(&mut self.queued_tokens)
     }
 
     fn peek_next(&self) -> Option<char> {

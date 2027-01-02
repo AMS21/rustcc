@@ -44,7 +44,8 @@ impl LLVMFunctionValue {
     }
 
     pub fn append_existing_basic_block(&self, basic_block: LLVMBasicBlock) {
-        // Safety: LLVMAppendExistingBasicBlock is safe to call with valid parameters.
+        // Safety: LLVMAppendExistingBasicBlock is safe to call with valid
+        // parameters.
         unsafe { LLVMAppendExistingBasicBlock(self.as_raw(), basic_block.as_raw()) };
     }
 

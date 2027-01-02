@@ -200,8 +200,8 @@ impl Codegen {
         // Codegen the function body
         for statement in &function.body {
             if self.builder.has_insert_block_terminator() {
-                // if the current block has a terminator, don't generate anything since it's
-                // unreachable
+                // if the current block has a terminator, don't generate
+                // anything since it's unreachable
                 // TODO: Warn about unreachable code
                 break;
             }
@@ -268,8 +268,8 @@ impl Codegen {
         // Allocate space for the variable on the stack
         let ptr = self.new_stack_variable(&declaration.name);
 
-        // If the declaration has an initializer, codegen the initializer and store it
-        // in the variable
+        // If the declaration has an initializer, codegen the initializer and
+        // store it in the variable
         if let Some(initializer) = &declaration.initializer {
             let value = self.codegen_expression(initializer);
             self.builder.store(value, ptr);
@@ -426,8 +426,8 @@ impl Codegen {
 
     fn codegen_binary_logical_and(&self, left: &Expression, right: &Expression) -> LLVMValue {
         // NOTE: Logical AND is a short-circuiting operator.
-        // This means that if the left operand is false, the right operand is not
-        // evaluated.
+        // This means that if the left operand is false, the right operand is
+        // not evaluated.
         let left_value = self.codegen_expression(left);
 
         // Check if left_value is zero
@@ -443,8 +443,8 @@ impl Codegen {
         let true_basic_block = self.context.create_basic_block("land.true");
         let end_basic_block = self.context.create_basic_block("land.end");
 
-        // Conditionally branch to the right-hand side or the false case if left is
-        // false
+        // Conditionally branch to the right-hand side or the false case if left
+        // is false
         self.builder
             .conditional_branch(left_is_true, rhs_basic_block, false_basic_block);
 
@@ -510,7 +510,8 @@ impl Codegen {
         let false_basic_block = self.context.create_basic_block("lor.false");
         let end_basic_block = self.context.create_basic_block("lor.end");
 
-        // Conditionally branch to the true case or the right-hand side if left is false
+        // Conditionally branch to the true case or the right-hand side if left
+        // is false
         self.builder
             .conditional_branch(left_is_true, true_basic_block, rhs_basic_block);
 
@@ -567,8 +568,8 @@ impl Codegen {
         // Store the right-hand side value into the existing variable
         self.store_variable(name, right_value);
 
-        // The value of an assignment expression is the value that was assigned, so
-        // return the codegened right value
+        // The value of an assignment expression is the value that was assigned,
+        // so return the codegened right value
         right_value
     }
 
@@ -637,8 +638,8 @@ impl Codegen {
     }
 
     fn codegen_binary_add_assign(&self, left: &Expression, right: &Expression) -> LLVMValue {
-        // An add assignment is just an addition followed by an assignment, so we
-        // can reuse the codegen for those operations.
+        // An add assignment is just an addition followed by an assignment, so
+        // we can reuse the codegen for those operations.
         let add = self.codegen_binary_add(left, right);
         self.codegen_binary_assignment(left, add)
     }
@@ -764,7 +765,8 @@ impl Codegen {
         // Then store the new value back in the variable
         self.store_variable(name, new_value);
 
-        // The value of a prefix increment expression is the new value, so return it
+        // The value of a prefix increment expression is the new value, so
+        // return it
         new_value
     }
 
@@ -785,7 +787,8 @@ impl Codegen {
         // Then store the new value back in the variable
         self.store_variable(name, new_value);
 
-        // The value of a prefix decrement expression is the new value, so return it
+        // The value of a prefix decrement expression is the new value, so
+        // return it
         new_value
     }
 
@@ -806,8 +809,8 @@ impl Codegen {
         // Then store the new value back in the variable
         self.store_variable(name, new_value);
 
-        // The value of a postfix increment expression is the old value, so return the
-        // current value
+        // The value of a postfix increment expression is the old value, so
+        // return the current value
         current_value
     }
 
@@ -828,8 +831,8 @@ impl Codegen {
         // Then store the new value back in the variable
         self.store_variable(name, new_value);
 
-        // The value of a postfix decrement expression is the old value, so return the
-        // current value
+        // The value of a postfix decrement expression is the old value, so
+        // return the current value
         current_value
     }
 }

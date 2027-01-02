@@ -23,8 +23,9 @@ impl LLVMType {
 
     #[must_use]
     pub fn constant_integer(&self, value: u64, sign_extend: bool) -> LLVMValue {
-        // SAFETY: LLVMConstInt creates a constant integer value of the specified type.
-        // The caller must ensure that `typ` is a valid integer type.
+        // SAFETY: LLVMConstInt creates a constant integer value of the
+        // specified type. The caller must ensure that `typ` is a valid integer
+        // type.
         LLVMValue::from_raw(unsafe {
             LLVMConstInt(self.as_raw(), value, LLVMBool::from(sign_extend))
         })
